@@ -1,0 +1,278 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Gaming-themed color scheme with neon accents, dark backgrounds, and glowing effects */
+:root {
+  --background: oklch(0.15 0.02 270);
+  --foreground: oklch(0.95 0.01 270);
+  --card: oklch(0.18 0.03 270);
+  --card-foreground: oklch(0.95 0.01 270);
+  --popover: oklch(0.18 0.03 270);
+  --popover-foreground: oklch(0.95 0.01 270);
+  --primary: oklch(0.7 0.25 195);
+  --primary-foreground: oklch(0.15 0.02 270);
+  --secondary: oklch(0.65 0.28 310);
+  --secondary-foreground: oklch(0.15 0.02 270);
+  --muted: oklch(0.25 0.03 270);
+  --muted-foreground: oklch(0.65 0.02 270);
+  --accent: oklch(0.75 0.3 330);
+  --accent-foreground: oklch(0.15 0.02 270);
+  --destructive: oklch(0.6 0.25 25);
+  --destructive-foreground: oklch(0.95 0.01 270);
+  --border: oklch(0.3 0.05 270);
+  --input: oklch(0.25 0.04 270);
+  --ring: oklch(0.7 0.25 195);
+  --chart-1: oklch(0.7 0.25 195);
+  --chart-2: oklch(0.65 0.28 310);
+  --chart-3: oklch(0.75 0.3 330);
+  --chart-4: oklch(0.68 0.26 160);
+  --chart-5: oklch(0.72 0.27 280);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.18 0.03 270);
+  --sidebar-foreground: oklch(0.95 0.01 270);
+  --sidebar-primary: oklch(0.7 0.25 195);
+  --sidebar-primary-foreground: oklch(0.15 0.02 270);
+  --sidebar-accent: oklch(0.25 0.04 270);
+  --sidebar-accent-foreground: oklch(0.95 0.01 270);
+  --sidebar-border: oklch(0.3 0.05 270);
+  --sidebar-ring: oklch(0.7 0.25 195);
+}
+
+.dark {
+  --background: oklch(0.12 0.02 270);
+  --foreground: oklch(0.98 0.01 270);
+  --card: oklch(0.16 0.03 270);
+  --card-foreground: oklch(0.98 0.01 270);
+  --popover: oklch(0.16 0.03 270);
+  --popover-foreground: oklch(0.98 0.01 270);
+  --primary: oklch(0.75 0.28 195);
+  --primary-foreground: oklch(0.12 0.02 270);
+  --secondary: oklch(0.7 0.3 310);
+  --secondary-foreground: oklch(0.12 0.02 270);
+  --muted: oklch(0.22 0.03 270);
+  --muted-foreground: oklch(0.7 0.02 270);
+  --accent: oklch(0.8 0.32 330);
+  --accent-foreground: oklch(0.12 0.02 270);
+  --destructive: oklch(0.65 0.27 25);
+  --destructive-foreground: oklch(0.98 0.01 270);
+  --border: oklch(0.28 0.05 270);
+  --input: oklch(0.22 0.04 270);
+  --ring: oklch(0.75 0.28 195);
+  --chart-1: oklch(0.75 0.28 195);
+  --chart-2: oklch(0.7 0.3 310);
+  --chart-3: oklch(0.8 0.32 330);
+  --chart-4: oklch(0.72 0.28 160);
+  --chart-5: oklch(0.76 0.29 280);
+  --sidebar: oklch(0.16 0.03 270);
+  --sidebar-foreground: oklch(0.98 0.01 270);
+  --sidebar-primary: oklch(0.75 0.28 195);
+  --sidebar-primary-foreground: oklch(0.12 0.02 270);
+  --sidebar-accent: oklch(0.22 0.04 270);
+  --sidebar-accent-foreground: oklch(0.98 0.01 270);
+  --sidebar-border: oklch(0.28 0.05 270);
+  --sidebar-ring: oklch(0.75 0.28 195);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Gaming-style font stack with tech-inspired typography */
+  --font-sans: "Inter", "system-ui", sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Gaming UI effects: neon glows, grid patterns, and futuristic elements */
+@layer utilities {
+  .neon-glow {
+    box-shadow: 0 0 20px oklch(0.7 0.25 195 / 0.5), 0 0 40px oklch(0.7 0.25 195 / 0.3), 0 0 60px
+      oklch(0.7 0.25 195 / 0.1);
+  }
+
+  .neon-glow-secondary {
+    box-shadow: 0 0 20px oklch(0.65 0.28 310 / 0.5), 0 0 40px oklch(0.65 0.28 310 / 0.3), 0 0 60px
+      oklch(0.65 0.28 310 / 0.1);
+  }
+
+  .neon-glow-accent {
+    box-shadow: 0 0 20px oklch(0.75 0.3 330 / 0.5), 0 0 40px oklch(0.75 0.3 330 / 0.3), 0 0 60px
+      oklch(0.75 0.3 330 / 0.1);
+  }
+
+  .gaming-grid {
+    background-image: linear-gradient(oklch(0.7 0.25 195 / 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.7 0.25 195 / 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .gaming-border {
+    border: 2px solid transparent;
+    background: linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(135deg, oklch(0.7 0.25 195), oklch(0.65 0.28 310), oklch(0.75 0.3 330)) border-box;
+  }
+
+  .text-neon {
+    text-shadow: 0 0 10px oklch(0.7 0.25 195 / 0.8), 0 0 20px oklch(0.7 0.25 195 / 0.6), 0 0 30px
+      oklch(0.7 0.25 195 / 0.4);
+  }
+
+  .gradient-mesh-gaming {
+    background: radial-gradient(at 0% 0%, oklch(0.7 0.25 195 / 0.2) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, oklch(0.65 0.28 310 / 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, oklch(0.75 0.3 330 / 0.18) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, oklch(0.68 0.26 160 / 0.12) 0px, transparent 50%);
+  }
+
+  /* Added cinematic film grain animation */
+  @keyframes grain {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    10% {
+      transform: translate(-5%, -10%);
+    }
+    20% {
+      transform: translate(-15%, 5%);
+    }
+    30% {
+      transform: translate(7%, -25%);
+    }
+    40% {
+      transform: translate(-5%, 25%);
+    }
+    50% {
+      transform: translate(-15%, 10%);
+    }
+    60% {
+      transform: translate(15%, 0%);
+    }
+    70% {
+      transform: translate(0%, 15%);
+    }
+    80% {
+      transform: translate(3%, 35%);
+    }
+    90% {
+      transform: translate(-10%, 10%);
+    }
+  }
+
+  .animate-grain {
+    animation: grain 8s steps(10) infinite;
+  }
+
+  /* Added 3D perspective for cinematic depth */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+
+  /* Added scanline animation for retro gaming effect */
+  @keyframes scan {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  .animate-scan {
+    animation: scan 8s linear infinite;
+  }
+
+  /* Added floating animation for particles */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Added chromatic aberration effect */
+  .chromatic-text {
+    position: relative;
+  }
+
+  .chromatic-text::before,
+  .chromatic-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .chromatic-text::before {
+    color: oklch(0.7 0.25 195);
+    transform: translate(-2px, -2px);
+    opacity: 0.7;
+  }
+
+  .chromatic-text::after {
+    color: oklch(0.75 0.3 330);
+    transform: translate(2px, 2px);
+    opacity: 0.7;
+  }
+}
